@@ -7,7 +7,6 @@ from .tools import (
     list_renovation_renderings,
     list_reference_images,
 )
-
 # ============================================================================
 # Helper Tool Agent (wraps google_search)
 # ============================================================================
@@ -19,7 +18,6 @@ search_agent = LlmAgent(
     instruction="Use google_search to find current renovation information, costs, materials, and trends. Be concise and cite sources.",
     tools=[google_search],
 )
-
 # ============================================================================
 # Utility Tools
 # ============================================================================
@@ -39,7 +37,7 @@ def estimate_renovation_cost(
     Returns:
         Estimated cost range
     """
-    # Cost per sq ft estimates (2024 ranges)
+    # Cost per sq ft estimates
     rates = {
         "kitchen": {"cosmetic": (50, 100), "moderate": (150, 250), "full": (300, 500), "luxury": (600, 1200)},
         "bathroom": {"cosmetic": (75, 125), "moderate": (200, 350), "full": (400, 600), "luxury": (800, 1500)},

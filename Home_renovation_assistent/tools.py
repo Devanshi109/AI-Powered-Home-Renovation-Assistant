@@ -10,7 +10,6 @@ load_dotenv()
 
 # Configure logging
 logger = logging.getLogger(__name__)
-
 # ============================================================================
 # Helper Functions for Asset Version Management
 # ============================================================================
@@ -114,7 +113,6 @@ class EditRenovationRenderingInput(BaseModel):
     prompt: str = Field(..., description="The prompt describing the desired changes (e.g., 'make cabinets darker', 'add pendant lights', 'change floor to hardwood').")
     asset_name: str = Field(default=None, description="Optional: specify asset name for the new version (defaults to incrementing current asset).")
     reference_image_filename: str = Field(default=None, description="Optional: filename of a reference image to guide the edit. Use 'latest' for most recent upload.")
-
 
 # ============================================================================
 # Image Generation Tool
@@ -276,7 +274,6 @@ async def generate_renovation_rendering(tool_context: ToolContext, inputs: Gener
         logger.error(f"Error in generate_renovation_rendering: {e}")
         return f"An error occurred while generating the rendering: {e}"
 
-
 # ============================================================================
 # Image Editing Tool
 # ============================================================================
@@ -419,7 +416,6 @@ async def edit_renovation_rendering(tool_context: ToolContext, inputs: EditRenov
     except Exception as e:
         logger.error(f"Error in edit_renovation_rendering: {e}")
         return f"An error occurred while editing the rendering: {e}"
-
 
 # ============================================================================
 # Utility Tools
